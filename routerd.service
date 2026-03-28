@@ -1,0 +1,15 @@
+[Unit]
+Description=9router-go local AI router
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=%h/bin/routerd serve
+Restart=always
+RestartSec=2
+Environment=ROUTERD_LISTEN=127.0.0.1:4317
+Environment=ROUTERD_BASE_URL=http://127.0.0.1:4317
+Environment=ROUTERD_API_KEY=dev-9router-go
+
+[Install]
+WantedBy=default.target
